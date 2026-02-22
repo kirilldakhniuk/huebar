@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Events\AppSettingsClicked;
 use App\Events\ColorPickerTriggered;
+use App\Events\ContactSupportClicked;
 use Native\Desktop\Contracts\ProvidesPhpIni;
 use Native\Desktop\Facades\GlobalShortcut;
 use Native\Desktop\Facades\Menu;
@@ -24,8 +25,8 @@ class NativeAppServiceProvider implements ProvidesPhpIni
                     Menu::label('Settings')
                         ->hotkey('Cmd+,')
                         ->event(AppSettingsClicked::class),
-                    Menu::link('https://github.com/kirilldakhniuk/pigmentor/issues/new', 'Submit an issue')
-                        ->openInBrowser(),
+                    Menu::label('Contact Support')
+                        ->event(ContactSupportClicked::class),
                     Menu::separator(),
                     Menu::quit('Quit')
                 )
