@@ -6,9 +6,9 @@
     </flux:header>
 
     <flux:main class="surface-base p-4">
-        <div class="card p-4 mb-4">
-            <flux:heading size="sm" class="heading-label mb-4">
-                {{ __('Startup') }}
+        <div class="card p-4 mb-3">
+            <flux:heading size="sm" class="mb-3">
+                {{ __('General') }}
             </flux:heading>
 
             <div class="flex items-center justify-between">
@@ -21,9 +21,13 @@
         </div>
 
         <div class="card p-4">
-            <flux:heading size="sm" class="heading-label mb-4">
+            <flux:heading size="sm" class="mb-3">
                 {{ __('History') }}
             </flux:heading>
+
+            <flux:text size="sm" class="text-muted mb-3">
+                {{ __('Keep picked colors for') }}
+            </flux:text>
 
             <flux:slider min="1" max="5" wire:model.live="keepHistory">
                 @foreach (range(1, 5) as $i)

@@ -1,15 +1,15 @@
 <div
-    {{ $attributes->class(['card p-4 my-3']) }}
+    {{ $attributes->class(['card p-3.5 group/card']) }}
 >
     <div
         x-cloak
         x-data="{ isNotEditing: true }"
-        class="flex justify-between items-center mb-3"
+        class="flex justify-between items-center mb-2.5"
     >
         <h3
             @dblclick="isNotEditing = false"
             x-show="isNotEditing"
-            class="heading-section text-sm"
+            class="heading-section"
         >
             {{ $palette->title }}
         </h3>
@@ -32,8 +32,8 @@
         <flux:button
             icon="ellipsis-horizontal"
             variant="ghost"
-            size="sm"
-            class="opacity-50 hover:opacity-100 transition-fast"
+            size="xs"
+            class="opacity-0 group-hover/card:opacity-40 hover:!opacity-100 transition-fast"
             x-on:click="Native.contextMenu([
                 {
                     label: 'Edit',
@@ -58,7 +58,7 @@
         <div class="space-y-4">
             <div>
                 <flux:heading size="lg">Delete "{{ $palette->title }}"?</flux:heading>
-                <flux:text class="mt-2">This action cannot be undone. The palette will be permanently removed.</flux:text>
+                <flux:text class="mt-2">This action cannot be undone.</flux:text>
             </div>
 
             <div class="flex justify-end gap-2 pt-2">
@@ -66,7 +66,7 @@
                     <flux:button variant="ghost" size="sm">Cancel</flux:button>
                 </flux:modal.close>
                 <flux:button wire:click="delete" variant="danger" size="sm">
-                    Delete Palette
+                    Delete
                 </flux:button>
             </div>
         </div>
@@ -78,7 +78,7 @@
                 type="button"
                 wire:sort:item="{{ $palette->id }}:{{ $color->id }}"
                 wire:click="copyColor('{{ $color->hex }}')"
-                class="color-swatch w-8 h-8 rounded-lg cursor-pointer border-0"
+                class="color-swatch size-9 cursor-pointer border-0"
                 style="background-color: {{ $color->hex }}"
                 x-on:contextmenu="Native.contextMenu([
                     {

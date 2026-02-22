@@ -24,6 +24,8 @@ class AppSettingsWindowOpen
             ->titleBarHidden()
             ->resizable(false)
             ->movable(true)
+            ->transparent()
+            ->vibrancy('sidebar')
             ->width(700)
             ->height(700)
             ->url(route('app.settings'));

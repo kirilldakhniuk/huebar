@@ -1,6 +1,6 @@
-<div class="p-2 min-h-screen surface-base">
+<div class="p-3 min-h-screen surface-base">
     <div
-        class="draggable-header cursor-move mb-3 flex justify-center"
+        class="draggable-header cursor-move mb-3 flex justify-center py-1"
         x-on:contextmenu="Native.contextMenu([
             {
                 label: 'Close',
@@ -9,7 +9,7 @@
             },
         ])"
     >
-        <flux:icon.bars-2 class="size-4 text-zinc-400" />
+        <div class="w-8 h-[3px] rounded-full bg-white/25"></div>
     </div>
 
     <div class="flex flex-col gap-2 items-center">
@@ -17,7 +17,7 @@
             <button
                 wire:key="floating-{{ $color->id }}"
                 wire:click="copyColor('{{ $color->hex }}').then(() => window.blur())"
-                class="color-swatch size-10 rounded-lg border-0"
+                class="color-swatch size-11 border-0"
                 style="background-color: {{ $color->hex }}"
                 title="{{ $color->hex }}"
             ></button>

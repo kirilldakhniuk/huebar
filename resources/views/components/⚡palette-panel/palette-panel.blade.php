@@ -1,4 +1,4 @@
-<flux:modal wire:model.self="showPanel" flyout class="space-y-4">
+<flux:modal wire:model.self="showPanel" flyout class="space-y-3">
     @if($isCreateMode)
         <div class="flyout-header">
             <flux:heading size="lg">New Palette</flux:heading>
@@ -20,13 +20,12 @@
                 wire:click="createPalette"
                 size="sm"
             >
-                Create Palette
+                Create
             </flux:button>
         </div>
     @elseif($palette)
         <div class="flyout-header">
-            <flux:heading size="lg">Edit Palette</flux:heading>
-            <flux:subheading>Manage colors and settings</flux:subheading>
+            <flux:heading size="lg">{{ $palette->title }}</flux:heading>
         </div>
 
         <div class="flyout-section">
@@ -46,12 +45,12 @@
                         <button
                             type="button"
                             wire:click="removeColor({{ $color->id }})"
-                            class="color-swatch w-8 h-8 rounded-lg border-0 relative group"
+                            class="color-swatch size-9 border-0 relative group"
                             style="background-color: {{ $color->hex }}"
                             title="Click to remove"
                         >
-                            <span class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/30 rounded-lg transition-fast">
-                                <flux:icon.x-mark class="size-3 text-white" />
+                            <span class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/20 rounded-xl transition-fast">
+                                <flux:icon.minus class="size-3 text-white" />
                             </span>
                         </button>
                     @endforeach
