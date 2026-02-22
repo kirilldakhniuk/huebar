@@ -70,6 +70,8 @@ new class extends Component
             return;
         }
 
-        $this->setHistory(array_values(array_filter($this->history, fn ($c) => $c !== $value)));
+        $history = array_values(array_filter($this->history, fn ($c) => $c !== $value));
+        array_splice($history, $position, 0, $value);
+        $this->setHistory($history);
     }
 };
