@@ -50,6 +50,8 @@ html:has(.dark), body:has(.dark) {
 * { scrollbar-width: none; }
 ::-webkit-scrollbar { display: none; }
 input { @apply outline-none; }
+:focus { outline: none; }
+:focus-visible { outline: none; }
 
 .draggable-header { -webkit-app-region: drag; }
 
