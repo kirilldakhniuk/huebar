@@ -1,6 +1,6 @@
 <?php
 
-use App\Events\EraseHistory;
+use App\Events\ColorPicked;
 use App\Traits\ColorCopyable;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Attributes\On;
@@ -14,6 +14,7 @@ new class extends Component
 
     protected $listeners = [
         'native:'.SettingChanged::class => '$refresh',
+        'native:'.ColorPicked::class => 'addToHistoryFromNative',
     ];
 
     public $history = [];
@@ -43,6 +44,11 @@ new class extends Component
             2 => 604800,
             1 => 86400
         };
+    }
+
+    public function addToHistoryFromNative($color)
+    {
+        $this->addToHistory($color);
     }
 
     #[On('color-picked')]

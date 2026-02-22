@@ -3,8 +3,8 @@
 namespace App\Listeners;
 
 use App\Actions\PickColor;
+use App\Events\ColorPicked;
 use App\Events\ColorPickerTriggered;
-use Illuminate\Support\Facades\Cache;
 use Native\Desktop\Facades\Clipboard;
 
 class ColorPickerOpen
@@ -19,11 +19,6 @@ class ColorPickerOpen
 
         Clipboard::text($color);
 
-        $history = Cache::get('picks-history', []);
-
-        if (! in_array($color, $history)) {
-            $history[] = $color;
-            Cache::put('picks-history', $history);
-        }
+        event(new ColorPicked($color));
     }
 }
