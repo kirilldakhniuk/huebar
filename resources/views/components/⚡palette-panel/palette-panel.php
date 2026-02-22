@@ -1,8 +1,8 @@
 <?php
 
+use App\Actions\PickColor;
 use App\Models\Color;
 use App\Models\Palette;
-use Illuminate\Support\Facades\Process;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -68,17 +68,9 @@ new class extends Component
 
     public function addColorFromPicker(): void
     {
-        set_time_limit(0);
+        $color = app(PickColor::class)();
 
-        try {
-            $result = Process::path(base_path())
-                ->timeout(0)
-                ->run('bin/color-picker');
-        } catch (\Throwable) {
-            return;
-        }
-
-        if ($result->successful() && $color = trim($result->output())) {
+        if ($color) {
             $this->addColor($color);
         }
     }

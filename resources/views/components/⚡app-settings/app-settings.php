@@ -1,20 +1,25 @@
 <?php
 
+use App\Events\ColorPickerTriggered;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Component;
 use Native\Desktop\Facades\App;
+use Native\Desktop\Facades\GlobalShortcut;
 use Native\Desktop\Facades\Settings;
 
 new class extends Component
 {
     public $openAtLogin;
     public $keepHistory;
+    public string $shortcut;
+
+    const DEFAULT_SHORTCUT = 'Shift+CommandOrControl+C';
 
     public function mount()
     {
         $this->openAtLogin = App::openAtLogin();
-
         $this->keepHistory = Settings::get('keep-history', config('app.keep_history'));
+        $this->shortcut = Settings::get('color-picker-shortcut', self::DEFAULT_SHORTCUT);
     }
 
     public function updatedOpenAtLogin($value)
@@ -25,6 +30,36 @@ new class extends Component
     public function updatedKeepHistory($value)
     {
         Settings::set('keep-history', $value);
+    }
+
+    public function updateShortcut(string $newShortcut)
+    {
+        $old = $this->shortcut;
+
+        GlobalShortcut::key($old)->unregister();
+
+        GlobalShortcut::key($newShortcut)
+            ->event(ColorPickerTriggered::class)
+            ->register();
+
+        Settings::set('color-picker-shortcut', $newShortcut);
+        $this->shortcut = $newShortcut;
+    }
+
+    public function resetShortcut()
+    {
+        $this->updateShortcut(self::DEFAULT_SHORTCUT);
+    }
+
+    public function shortcutDisplay(string $shortcut): string
+    {
+        return str($shortcut)
+            ->replace('CommandOrControl', "\u{2318}")
+            ->replace('Shift', "\u{21E7}")
+            ->replace('Alt', "\u{2325}")
+            ->replace('Control', "\u{2303}")
+            ->replace('+', '')
+            ->toString();
     }
 
     public function sliderValueToLabel($value)

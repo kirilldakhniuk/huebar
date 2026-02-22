@@ -3,9 +3,12 @@
 namespace App\Providers;
 
 use App\Events\AppSettingsClicked;
+use App\Events\ColorPickerTriggered;
 use Native\Desktop\Contracts\ProvidesPhpIni;
+use Native\Desktop\Facades\GlobalShortcut;
 use Native\Desktop\Facades\Menu;
 use Native\Desktop\Facades\MenuBar;
+use Native\Desktop\Facades\Settings;
 
 class NativeAppServiceProvider implements ProvidesPhpIni
 {
@@ -31,6 +34,10 @@ class NativeAppServiceProvider implements ProvidesPhpIni
             ->alwaysOnTop(app()->environment('local'))
             ->icon(public_path('menuBarIconTemplate.png'))
             ->height(600);
+
+        GlobalShortcut::key(Settings::get('color-picker-shortcut', 'Shift+CommandOrControl+C'))
+            ->event(ColorPickerTriggered::class)
+            ->register();
     }
 
     /**
