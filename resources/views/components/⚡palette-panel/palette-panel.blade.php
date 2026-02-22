@@ -64,7 +64,7 @@
             <flux:label class="mb-2">Add Color</flux:label>
             <div class="flex gap-2">
                 <flux:button
-                    @click="new EyeDropper().open().then(r => $wire.addColor(r.sRGBHex)).catch(e => {})"
+                    wire:click="addColorFromPicker"
                     icon="pipette"
                     variant="ghost"
                     size="sm"

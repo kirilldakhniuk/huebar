@@ -2,6 +2,7 @@
 
 use App\Models\Color;
 use App\Models\Palette;
+use Illuminate\Support\Facades\Process;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -63,6 +64,23 @@ new class extends Component
 
         $this->palette->load('colors');
         $this->dispatch('palette-refresh');
+    }
+
+    public function addColorFromPicker(): void
+    {
+        set_time_limit(0);
+
+        try {
+            $result = Process::path(base_path())
+                ->timeout(0)
+                ->run('bin/color-picker');
+        } catch (\Throwable) {
+            return;
+        }
+
+        if ($result->successful() && $color = trim($result->output())) {
+            $this->addColor($color);
+        }
     }
 
     public function addColorFromHex(): void

@@ -1,6 +1,6 @@
 <div class="flex justify-between items-center w-full py-2 px-1 mt-3">
     <flux:button
-        @click="new EyeDropper().open().then(r => $wire.pickColor(r.sRGBHex)).catch(e => {})"
+        wire:click="pickColor"
         variant="ghost"
         size="sm"
         icon="pipette"
