@@ -10,6 +10,3 @@ Route::livewire('app-settings', 'app-settings')
 
 Route::livewire('floating-palette/{palette}', 'floating-palette')
     ->name('floating.palette');
-
-Route::livewire('contact-support', 'contact-support')
-    ->name('contact.support');

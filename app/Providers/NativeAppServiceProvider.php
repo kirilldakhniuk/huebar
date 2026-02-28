@@ -25,8 +25,6 @@ class NativeAppServiceProvider implements ProvidesPhpIni
                     Menu::label('Settings')
                         ->hotkey('Cmd+,')
                         ->event(AppSettingsClicked::class),
-                    Menu::label('Contact Support')
-                        ->event(ContactSupportClicked::class),
                     Menu::separator(),
                     Menu::quit('Quit')
                 )

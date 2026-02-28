@@ -4,7 +4,7 @@
             <h3 class="heading-label mb-2.5">{{ __('Recent') }}</h3>
 
             <div
-                class="flex flex-wrap gap-2"
+                class="flex flex-wrap gap-1.5"
                 wire:sort="reorderHistory"
                 wire:sort:group="colors"
             >
