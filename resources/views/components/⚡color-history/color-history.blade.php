@@ -1,7 +1,7 @@
 <div>
     @if(count($history) > 0)
         <div class="card card-static p-3.5 mb-1.5">
-            <h3 class="heading-label mb-2.5">{{ __('Recent') }}</h3>
+            <h3 class="heading-label mb-2.5">{{ __('History') }}</h3>
 
             <div
                 class="flex flex-wrap gap-1.5"

@@ -13,7 +13,7 @@ new class extends Component
     use ColorCopyable;
 
     protected $listeners = [
-        'native:'.SettingChanged::class => '$refresh',
+        'native:'.SettingChanged::class => 'onSettingChanged',
         'native:'.ColorPicked::class => 'addToHistoryFromNative',
     ];
 
@@ -21,7 +21,7 @@ new class extends Component
 
     public function mount()
     {
-        $this->setHistory(Cache::pull('picks-history', []));
+        $this->history = Cache::get('picks-history', []);
     }
 
     public function setHistory(array $history)
@@ -59,6 +59,11 @@ new class extends Component
         }
 
         $this->setHistory(array_merge($this->history, [$color]));
+    }
+
+    public function onSettingChanged(): void
+    {
+        $this->history = Cache::get('picks-history', []);
     }
 
     #[On('remove-from-history')]

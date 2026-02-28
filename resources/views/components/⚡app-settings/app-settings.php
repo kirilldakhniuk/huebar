@@ -13,6 +13,7 @@ new class extends Component
     public $alwaysOnTop;
     public $keepHistory;
     public string $shortcut;
+    public bool $historyErased = false;
 
     const DEFAULT_SHORTCUT = 'Shift+CommandOrControl+C';
 
@@ -86,8 +87,11 @@ new class extends Component
         };
     }
 
-    public function eraseHistory()
+    public function eraseHistory(): void
     {
-        Cache::pull('picks-history');
+        Cache::forget('picks-history');
+        Settings::set('history-cleared-at', now()->timestamp);
+
+        $this->historyErased = true;
     }
 };

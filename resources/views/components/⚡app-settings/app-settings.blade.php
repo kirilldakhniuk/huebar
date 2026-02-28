@@ -67,7 +67,7 @@
             </flux:heading>
 
             <flux:text size="sm" class="text-muted mb-3">
-                {{ __('Keep recent colors for') }}
+                {{ __('Keep history for') }}
             </flux:text>
 
             <flux:slider min="1" max="5" wire:model.live="keepHistory">
@@ -80,9 +80,13 @@
 
             <flux:separator class="my-3" />
 
-            <flux:button variant="ghost" size="xs" wire:click="eraseHistory" class="text-red-500! hover:text-red-600! dark:text-red-400!">
+            <flux:button wire:show="!historyErased" variant="ghost" size="xs" wire:click="eraseHistory" class="text-red-500! hover:text-red-600! dark:text-red-400!">
                 {{ __('Erase History...') }}
             </flux:button>
+
+            <flux:text wire:show="historyErased" size="sm" class="text-green-500! dark:text-green-400!">
+                {{ __('History cleared') }}
+            </flux:text>
         </div>
     </flux:main>
 
