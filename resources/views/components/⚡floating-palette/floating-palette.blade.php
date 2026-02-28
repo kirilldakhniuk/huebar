@@ -1,4 +1,4 @@
-<div class="p-3 min-h-screen surface-base">
+<div class="p-3 surface-base">
     <div
         class="draggable-header cursor-move mb-3 flex justify-center py-1"
         x-on:contextmenu="Native.contextMenu([
@@ -9,7 +9,7 @@
             },
         ])"
     >
-        <div class="w-8 h-[3px] rounded-full bg-white/25"></div>
+        <flux:icon.arrows-pointing-out class="size-5 text-black/30 dark:text-white/40" />
     </div>
 
     <div class="flex flex-col gap-2 items-center">

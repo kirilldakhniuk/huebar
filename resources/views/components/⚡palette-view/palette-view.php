@@ -85,6 +85,10 @@ new class extends Component
 
     public function openFloatingWindow(): void
     {
+        $colorCount = $this->palette->colors()->count();
+        // header (28px) + padding top/bottom (24px) + colors (44px each + 8px gap between)
+        $height = 28 + 24 + ($colorCount * 44) + (max(0, $colorCount - 1) * 8) + 12;
+
         Window::open('floating-palette-'.$this->palette->id)
             ->titleBarHidden()
             ->trafficLightsHidden()
@@ -94,7 +98,7 @@ new class extends Component
             ->resizable(false)
             ->alwaysOnTop()
             ->width(56)
-            ->height(326)
+            ->height($height)
             ->url(route('floating.palette', $this->palette));
     }
 };
