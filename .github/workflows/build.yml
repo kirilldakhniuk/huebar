@@ -61,22 +61,24 @@ jobs:
             VERSION="0.0.0-dev"
           fi
 
-          echo "APP_NAME=Pigmentor" >> .env
-          echo "NATIVEPHP_APP_VERSION=${VERSION}" >> .env
-          echo "NATIVEPHP_APP_AUTHOR=Kirill Dakhniuk" >> .env
-          echo "NATIVEPHP_APP_ID=com.pigmentor.app" >> .env
-          echo "NATIVEPHP_UPDATER_PROVIDER=github" >> .env
-          echo "NATIVEPHP_UPDATER_ENABLED=true" >> .env
-          echo "NATIVEPHP_APPLE_ID=${{ secrets.NATIVEPHP_APPLE_ID }}" >> .env
-          echo "NATIVEPHP_APPLE_ID_PASS=${{ secrets.NATIVEPHP_APPLE_ID_PASS }}" >> .env
-          echo "NATIVEPHP_APPLE_TEAM_ID=${{ secrets.NATIVEPHP_APPLE_TEAM_ID }}" >> .env
-          echo "GITHUB_REPO=pigmentor" >> .env
-          echo "GITHUB_OWNER=kirilldakhniuk" >> .env
-          echo "GITHUB_TOKEN=${{ secrets.GH_TOKEN }}" >> .env
-          echo "GITHUB_RELEASE_TYPE=draft" >> .env
-          echo "GITHUB_V_PREFIXED_TAG_NAME=true" >> .env
-          echo "GITHUB_PRIVATE=false" >> .env
-          echo "GITHUB_CHANNEL=latest" >> .env
+          {
+            echo 'APP_NAME="Pigmentor"'
+            echo "NATIVEPHP_APP_VERSION=${VERSION}"
+            echo 'NATIVEPHP_APP_AUTHOR="Kirill Dakhniuk"'
+            echo 'NATIVEPHP_APP_ID="com.pigmentor.app"'
+            echo 'NATIVEPHP_UPDATER_PROVIDER="github"'
+            echo 'NATIVEPHP_UPDATER_ENABLED=true'
+            echo 'NATIVEPHP_APPLE_ID="${{ secrets.NATIVEPHP_APPLE_ID }}"'
+            echo 'NATIVEPHP_APPLE_ID_PASS="${{ secrets.NATIVEPHP_APPLE_ID_PASS }}"'
+            echo 'NATIVEPHP_APPLE_TEAM_ID="${{ secrets.NATIVEPHP_APPLE_TEAM_ID }}"'
+            echo 'GITHUB_REPO="pigmentor"'
+            echo 'GITHUB_OWNER="kirilldakhniuk"'
+            echo 'GITHUB_TOKEN="${{ secrets.GH_TOKEN }}"'
+            echo 'GITHUB_RELEASE_TYPE="draft"'
+            echo 'GITHUB_V_PREFIXED_TAG_NAME=true'
+            echo 'GITHUB_PRIVATE=false'
+            echo 'GITHUB_CHANNEL="latest"'
+          } >> .env
 
       - name: Determine command
         id: mode
