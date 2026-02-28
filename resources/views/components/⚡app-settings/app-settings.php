@@ -10,6 +10,7 @@ use Native\Desktop\Facades\Settings;
 new class extends Component
 {
     public $openAtLogin;
+    public $alwaysOnTop;
     public $keepHistory;
     public string $shortcut;
 
@@ -18,13 +19,25 @@ new class extends Component
     public function mount()
     {
         $this->openAtLogin = App::openAtLogin();
+        $this->alwaysOnTop = Settings::get('always-on-top', false);
         $this->keepHistory = Settings::get('keep-history', config('app.keep_history'));
         $this->shortcut = Settings::get('color-picker-shortcut', self::DEFAULT_SHORTCUT);
     }
 
-    public function updatedOpenAtLogin($value)
+    public function updatedOpenAtLogin($value): void
     {
         App::openAtLogin($value);
+    }
+
+    public function updatedAlwaysOnTop($value): void
+    {
+        Settings::set('always-on-top', $value);
+        $this->dispatch('show-restart-modal');
+    }
+
+    public function restartApp(): void
+    {
+        App::relaunch();
     }
 
     public function updatedKeepHistory($value)

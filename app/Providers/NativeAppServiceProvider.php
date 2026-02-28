@@ -30,7 +30,7 @@ class NativeAppServiceProvider implements ProvidesPhpIni
                 )
             )
             ->vibrancy('sidebar')
-            ->alwaysOnTop(app()->environment('local'))
+            ->alwaysOnTop(Settings::get('always-on-top', false))
             ->icon(public_path('menuBarIconTemplate.png'))
             ->height(600);
 

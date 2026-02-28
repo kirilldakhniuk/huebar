@@ -11,12 +11,20 @@
                 {{ __('General') }}
             </flux:heading>
 
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between mb-3">
                 <flux:text size="sm">
                     {{ __('Open at login') }}
                 </flux:text>
 
                 <flux:switch wire:model.live="openAtLogin" />
+            </div>
+
+            <div class="flex items-center justify-between">
+                <flux:text size="sm">
+                    {{ __('Always on top') }}
+                </flux:text>
+
+                <flux:switch wire:model.live="alwaysOnTop" />
             </div>
         </div>
 
@@ -77,4 +85,20 @@
             </flux:button>
         </div>
     </flux:main>
+
+    <flux:modal name="restart-app" class="min-w-[22rem]" x-on:show-restart-modal.window="$flux.modal('restart-app').show()">
+        <div class="space-y-6">
+            <div>
+                <flux:heading size="lg">{{ __('Restart required') }}</flux:heading>
+                <flux:text class="mt-2">{{ __('This change requires a restart to take effect.') }}</flux:text>
+            </div>
+            <div class="flex gap-2">
+                <flux:spacer />
+                <flux:modal.close>
+                    <flux:button variant="ghost">{{ __('Later') }}</flux:button>
+                </flux:modal.close>
+                <flux:button variant="primary" wire:click="restartApp">{{ __('Restart now') }}</flux:button>
+            </div>
+        </div>
+    </flux:modal>
 </div>
