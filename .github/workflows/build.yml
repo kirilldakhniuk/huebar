@@ -7,10 +7,14 @@ on:
 
   workflow_dispatch:
     inputs:
+      version:
+        description: 'Version (e.g. 1.4.0)'
+        required: true
+        type: string
       publish:
         description: 'Publish to GitHub Releases'
         required: true
-        default: 'false'
+        default: 'true'
         type: choice
         options:
           - 'true'
@@ -57,8 +61,11 @@ jobs:
           if [[ "${{ github.ref_type }}" == "tag" ]]; then
             VERSION="${{ github.ref_name }}"
             VERSION="${VERSION#v}"
+          elif [[ -n "${{ inputs.version }}" ]]; then
+            VERSION="${{ inputs.version }}"
           else
-            VERSION="0.0.0-dev"
+            echo "::error::Version is required for manual dispatch"
+            exit 1
           fi
 
           {
