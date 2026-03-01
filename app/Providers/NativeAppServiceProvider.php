@@ -3,8 +3,8 @@
 namespace App\Providers;
 
 use App\Events\AppSettingsClicked;
+use App\Events\CheckForUpdatesClicked;
 use App\Events\ColorPickerTriggered;
-use App\Events\ContactSupportClicked;
 use Native\Desktop\Contracts\ProvidesPhpIni;
 use Native\Desktop\Facades\GlobalShortcut;
 use Native\Desktop\Facades\Menu;
@@ -25,6 +25,8 @@ class NativeAppServiceProvider implements ProvidesPhpIni
                     Menu::label('Settings')
                         ->hotkey('Cmd+,')
                         ->event(AppSettingsClicked::class),
+                    Menu::label('Check for Updates')
+                        ->event(CheckForUpdatesClicked::class),
                     Menu::separator(),
                     Menu::quit('Quit')
                 )
