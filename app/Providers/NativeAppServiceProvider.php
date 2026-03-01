@@ -32,7 +32,8 @@ class NativeAppServiceProvider implements ProvidesPhpIni
             ->vibrancy('sidebar')
             ->alwaysOnTop(Settings::get('always-on-top', false))
             ->icon(public_path('menuBarIconTemplate.png'))
-            ->height(600);
+            ->height(600)
+            ->resizable(false);
 
         GlobalShortcut::key(Settings::get('color-picker-shortcut', 'Shift+CommandOrControl+C'))
             ->event(ColorPickerTriggered::class)
