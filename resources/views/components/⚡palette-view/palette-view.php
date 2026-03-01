@@ -48,8 +48,6 @@ new class extends Component
             $color = Color::firstOrCreate(['hex' => $value]);
 
             $color->addToPalette($this->palette, $position);
-
-            $this->dispatch('remove-from-history', color: $value);
         } else {
             $sourcePalette = Palette::findOrFail($source);
 

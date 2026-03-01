@@ -4,6 +4,7 @@ use App\Events\ColorPicked;
 use App\Traits\ColorCopyable;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Attributes\On;
+use Livewire\Attributes\Renderless;
 use Livewire\Component;
 use Native\Desktop\Events\Settings\SettingChanged;
 use Native\Desktop\Facades\Settings;
@@ -72,12 +73,12 @@ new class extends Component
         $this->setHistory(array_values(array_filter($this->history, fn ($c) => $c !== $color)));
     }
 
+    #[Renderless]
     public function reorderHistory($item, $position)
     {
         [$source, $value] = explode(':', $item, 2);
 
         if ($source !== 'history') {
-            $this->dispatch('palette-refresh');
             return;
         }
 

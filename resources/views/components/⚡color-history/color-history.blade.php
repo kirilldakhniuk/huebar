@@ -7,6 +7,7 @@
                 class="flex flex-wrap gap-1.5"
                 wire:sort="reorderHistory"
                 wire:sort:group="colors"
+                wire:sort:config="{ group: { name: 'colors', pull: 'clone', put: false } }"
             >
                 @foreach($history as $color)
                     <button
