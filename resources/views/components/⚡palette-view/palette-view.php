@@ -1,5 +1,6 @@
 <?php
 
+use App\Events\PaletteChanged;
 use App\Models\Color;
 use App\Models\Palette;
 use App\Traits\ColorCopyable;
@@ -62,13 +63,15 @@ new class extends Component
         }
 
         $this->dispatch('palette-refresh');
+        PaletteChanged::dispatch($this->palette->id);
     }
 
-    public function remove(Color $color)
+    public function remove(Color $color): void
     {
         $this->palette->colors()->detach($color->id);
 
         $this->dispatch('palette-refresh');
+        PaletteChanged::dispatch($this->palette->id);
     }
 
     public function edit()

@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\PickColor;
+use App\Events\PaletteChanged;
 use App\Models\Color;
 use App\Models\Palette;
 use Livewire\Attributes\On;
@@ -64,6 +65,7 @@ new class extends Component
 
         $this->palette->load('colors');
         $this->dispatch('palette-refresh');
+        PaletteChanged::dispatch($this->palette->id);
     }
 
     public function addColorFromPicker(): void
@@ -94,6 +96,7 @@ new class extends Component
         $this->palette->colors()->detach($colorId);
         $this->palette->load('colors');
         $this->dispatch('palette-refresh');
+        PaletteChanged::dispatch($this->palette->id);
     }
 
     public function deletePalette(): void
