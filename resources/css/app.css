@@ -38,12 +38,6 @@
 }
 
 html, body {
-    background: hsl(var(--surface-base));
-}
-
-.dark html, .dark body,
-html.dark, body.dark,
-html:has(.dark), body:has(.dark) {
     background: transparent;
 }
 
@@ -55,7 +49,7 @@ input { @apply outline-none; }
 
 .draggable-header { -webkit-app-region: drag; }
 
-.surface-base { background-color: hsl(var(--surface-base)); }
+.surface-base { background-color: transparent; }
 .text-muted { color: hsl(var(--text-muted)); }
 .transition-fast { transition: all var(--duration-fast) var(--spring-smooth); }
 
